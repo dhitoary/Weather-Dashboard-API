@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Dhito Aryo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-layer"></div>
+
+    <div class="main-container">
+        
+        <header class="dashboard-header">
+            <div class="brand">
+                <i class="fas fa-cloud-bolt"></i>
+                <span>Weather.</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Cari kota..." autocomplete="off">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+                <div id="suggestions" class="suggestions-list"></div>
+            </div>
+            
+            <div class="controls">
+                <button id="refreshBtn" title="Refresh"><i class="fas fa-sync-alt"></i></button>
+                <button id="unitToggle" title="Satuan">°C</button>
+                <button id="themeToggle" title="Tema"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <div id="loading" class="loading-indicator hidden">
+            <div class="spinner"></div>
+            <p>Memuat data...</p>
+        </div>
+
+        <div id="errorMessage" class="error-message hidden">
+            <i class="fas fa-exclamation-circle"></i> <span id="errorText"></span>
+        </div>
+
+        <div id="weatherContent" class="content-wrapper">
+            
+            <section class="current-weather">
+                <div class="weather-header">
+                    <div class="location-wrapper">
+                        <h2 id="cityName">Jakarta, ID</h2>
+                        <button id="addToFavBtn" class="fav-toggle-btn" title="Tambahkan ke Favorit">
+                            <i class="far fa-star"></i> </button>
+                    </div>
+                    <p id="currentDate">Senin, 10 Sep 2025</p>
+                </div>
+                
+                <div class="weather-main-info">
+                    <h1 id="temperature">32°</h1>
+                    <p id="weatherDesc">Cerah Berawan</p>
+                    <div class="weather-icon-large">
+                        <img id="mainIcon" src="" alt="">
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <span>Angin <br><span id="windSpeed">10</span> <span id="windUnit">m/s</span></span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-tint"></i>
+                        <span>Kelembaban <br><span id="humidity">60</span>%</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Update <br><span id="lastUpdate">10:00</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-grid"></div>
+            </section>
+
+            <section class="favorites-section">
+                <h3>Kota Favorit</h3>
+                <div id="favoritesList" class="favorites-grid"></div>
+            </section>
+
+        </div>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 Weather Dashboard.</p>
+            <p>Dibuat oleh <strong>Dhito Aryo Trengginas</strong> (2315061015).</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
